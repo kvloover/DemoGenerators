@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+  </Configurations>
+  <Folder Name="/Consumer/">
+    <Project Path="DemoGenerators.Api\DemoGenerators.Api.csproj" />
+    <Project Path="DemoGenerators.Domain\DemoGenerators.Domain.csproj" />
+  </Folder>
+  <Folder Name="/SourceGenerator/">
+    <Project Path="DemoGenerators.Shared\DemoGenerators.Shared.csproj" Type="Classic C#" />
+    <Project Path="DemoGenerators.SourceGenerators\DemoGenerators.SourceGenerators.csproj" Type="Classic C#" />
+    <Project Path="DemoGenerators.Tests\DemoGenerators.Tests.csproj" Type="Classic C#" />
+  </Folder>
+</Solution>

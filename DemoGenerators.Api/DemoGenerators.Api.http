@@ -1,0 +1,9 @@
+GET localhost:5166/todos/
+Accept: application/json
+
+###
+
+GET localhost:5166/todos/4
+Accept: application/json
+
+###
