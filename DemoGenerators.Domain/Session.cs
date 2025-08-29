@@ -10,10 +10,10 @@ public class DbSession : IDbSession
 {
     private static Todo[] SampleTodos = new Todo[]
     {
-        new(1, "Walk the dog"),
-        new(2, "Do the dishes", DateOnly.FromDateTime(DateTime.Now)),
-        new(3, "Do the laundry", DateOnly.FromDateTime(DateTime.Now.AddDays(1))),
-        new(4, "Clean the bathroom"),
+        new(1, "Write unit tests"),
+        new(2, "Create pull request", DateOnly.FromDateTime(DateTime.Now)),
+        new(3, "Approve pull request", DateOnly.FromDateTime(DateTime.Now.AddDays(1))),
+        new(4, "Cleanup stale branches"),
         new(5, "Clean the car", DateOnly.FromDateTime(DateTime.Now.AddDays(2)))
     };
 
