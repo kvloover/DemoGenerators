@@ -23,15 +23,13 @@ public class DecoratorRegistrationGenerator : IIncrementalGenerator
     {
         var classDeclarations = context.SyntaxProvider.ForAttributeWithMetadataName(
                 fullyQualifiedMetadataName: RegisterAttribute,
-                predicate: static (s, _) => true,
-                transform: static (ctx, _) => GetRegisterTarget(ctx))
-            .Where(static m => m is not null);
+                predicate: static (s, _) => s is ClassDeclarationSyntax,
+                transform: static (ctx, _) => GetRegisterTarget(ctx));
 
         var registrationDeclaration = context.SyntaxProvider.ForAttributeWithMetadataName(
                 fullyQualifiedMetadataName: RegistrationAttribute,
-                predicate: static (s, _) => true,
-                transform: static (ctx, _) => GetRegistrationTarget(ctx))
-            .Where(static m => m is not null);
+                predicate: static (s, _) => s is MethodDeclarationSyntax,
+                transform: static (ctx, _) => GetRegistrationTarget(ctx));
 
         var combined = registrationDeclaration.Collect()
             .Combine(classDeclarations.Collect());
@@ -76,7 +74,7 @@ public class DecoratorRegistrationGenerator : IIncrementalGenerator
 
     private static RegistrationData? GetRegistrationTarget(GeneratorAttributeSyntaxContext context)
     {
-        var methodDeclaration = context.TargetNode as MethodDeclarationSyntax;
+        var methodDeclaration = (MethodDeclarationSyntax)context.TargetNode;
         var classDeclaration = methodDeclaration?.Parent as ClassDeclarationSyntax;
 
         if (classDeclaration is null)

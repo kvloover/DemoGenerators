@@ -35,8 +35,8 @@ public class DecoratorGenerator : IIncrementalGenerator
     {
         var classDeclaration = (ClassDeclarationSyntax)context.TargetNode;
 
-        var className = context.TargetSymbol.Name;
-        var typed = context.TargetSymbol as INamedTypeSymbol;
+        var typed = (INamedTypeSymbol)context.TargetSymbol; // Semantic Model
+        var className = typed.Name;
         var interfaces = typed.Interfaces;
 
         var namespaceString = classDeclaration.Parent switch
