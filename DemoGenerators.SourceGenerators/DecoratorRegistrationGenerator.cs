@@ -124,7 +124,8 @@ public class DecoratorRegistrationGenerator : IIncrementalGenerator
         sb.AppendLine($"public static partial IServiceCollection {registration.MethodName}(this IServiceCollection services)");
         sb.AppendLine("{");
         foreach (var register in registrations)
-            sb.AppendLine($"    return services.Decorate<{register.Interface}, {register.Name}>();");
+            sb.AppendLine($"    services.Decorate<{register.Interface}, {register.Name}>();");
+        sb.AppendLine($"    return services;");
         sb.AppendLine("}");
 
         sb.AppendLine("}");
