@@ -8,8 +8,10 @@ builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.TypeInfoResolverChain.Insert(0, AppJsonSerializerContext.Default);
 });
 
-builder.Services.AddTransient<IDbSession, DbSession>();
-builder.Services.AddDecorated();
+builder.Services
+    .AddTransient<IDbSession, DbSession>()
+    .AddServicesManually();
+    //.AddGeneratedDecorators();
 
 var app = builder.Build();
 
