@@ -10,8 +10,8 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 
 builder.Services
     .AddTransient<IDbSession, DbSession>()
-    .AddServicesManually();
-    //.AddGeneratedDecorators();
+    // .AddServicesManually();
+    .AddGeneratedDecorators();
 
 var app = builder.Build();
 

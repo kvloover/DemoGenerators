@@ -3,7 +3,7 @@ Accept: application/json
 
 ###
 
-GET localhost:5166/todos/4
+GET localhost:5166/todos/1
 Accept: application/json
 
 ###
