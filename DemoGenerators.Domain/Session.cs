@@ -4,9 +4,16 @@ public interface IDbSession
 {
     Todo[] GetAll();
     Todo? GetById(int id);
+    Todo SaveOrUpdate(Todo todo);
 }
 
-public class DbSession : IDbSession
+public interface IDbStatelessSession
+{
+    Todo[] GetAll();
+    Todo? GetById(int id);
+}
+
+public class DbSession : IDbSession, IDbStatelessSession
 {
     private static Todo[] SampleTodos = new Todo[]
     {
@@ -19,6 +26,14 @@ public class DbSession : IDbSession
 
     public Todo[] GetAll() => SampleTodos;
     public Todo? GetById(int id) => SampleTodos.FirstOrDefault(t => t.Id == id);
+    public Todo SaveOrUpdate(Todo todo)
+    {
+        var existing = GetById(todo.Id);
+        if (existing != null)
+            SampleTodos = SampleTodos.Where(t => t.Id != todo.Id).ToArray();
+        SampleTodos = SampleTodos.Append(todo).ToArray();
+        return todo;
+    }
 }
 
 public record Todo(int Id, string? Title, DateOnly? DueBy = null, bool IsComplete = false);

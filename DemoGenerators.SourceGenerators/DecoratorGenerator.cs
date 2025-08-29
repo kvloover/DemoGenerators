@@ -22,9 +22,8 @@ public class DecoratorGenerator : IIncrementalGenerator
         var classDeclarations = context.SyntaxProvider
             .ForAttributeWithMetadataName(
                 fullyQualifiedMetadataName: DecoratorAttribute,
-                predicate: static (s, _) => true,
-                transform: static (ctx, _) => GetTargetForGeneration(ctx))
-            .Where(static m => m is not null);
+                predicate: static (s, _) => s is ClassDeclarationSyntax,
+                transform: static (ctx, _) => GetTargetForGeneration(ctx));
 
         context.RegisterSourceOutput(
             classDeclarations.Collect(),
@@ -34,9 +33,7 @@ public class DecoratorGenerator : IIncrementalGenerator
 
     private static DecoratedClassData GetTargetForGeneration(GeneratorAttributeSyntaxContext context)
     {
-        var classDeclaration = context.TargetNode as ClassDeclarationSyntax;
-        if (classDeclaration is null)
-            return null;
+        var classDeclaration = (ClassDeclarationSyntax)context.TargetNode;
 
         var className = context.TargetSymbol.Name;
         var typed = context.TargetSymbol as INamedTypeSymbol;
