@@ -15,6 +15,8 @@ namespace DemoGenerators.Api;
 //             ? task with { Title = task?.Title + ", please" }
 //             : null;
 //     }
+//     
+//     public Todo SaveOrUpdate(Todo task) => session.SaveOrUpdate(task);
 // }
 
 /* Desired generation */
@@ -30,20 +32,22 @@ namespace DemoGenerators.Api;
 //     }
 // }
 //
-// public abstract class SessionDecoratorBase(IDbSession session) : IDbSession
+// public abstract partial class SessionDecoratorBase: IDbSession
 // {
 //     public virtual Todo[] GetAll() => session.GetAll();
 //
 //     public virtual Todo? GetById(int id) => session.GetById(id);
+//
+//     public virtual Todo SaveOrUpdate(Todo task) => session.SaveOrUpdate(task);
 // }
 
 /* Generated */
 [GeneratedDecorator]
 public abstract partial class SessionDecoratorBase: IDbSession
 {
-    private void IgnoredMethod()
-    {
-    }
+    // private void IgnoredMethod()
+    // {
+    // }
 }
 
 [RegisterDecorator<IDbSession>]

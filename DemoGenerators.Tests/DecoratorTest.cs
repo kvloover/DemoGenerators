@@ -37,7 +37,6 @@ public class DecoratorTest
             .Where(assembly => !assembly.IsDynamic && !string.IsNullOrWhiteSpace(assembly.Location))
             .Select(assembly => MetadataReference.CreateFromFile(assembly.Location))
             .Concat([
-                MetadataReference.CreateFromFile(typeof(DecoratorGenerator).Assembly.Location),
                 MetadataReference.CreateFromFile(typeof(GeneratedDecoratorAttribute).Assembly.Location)
             ]);
         

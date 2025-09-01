@@ -30,10 +30,4 @@
       <ProjectReference Include="..\DemoGenerators.SourceGenerators\DemoGenerators.SourceGenerators.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <None Update="DecoratorTest.DecoratedBase_ShouldBeCreated#SessionDecoratorBase.g.received.cs">
-        <DependentUpon>DecoratorTest.cs</DependentUpon>
-      </None>
-    </ItemGroup>
-
 </Project>

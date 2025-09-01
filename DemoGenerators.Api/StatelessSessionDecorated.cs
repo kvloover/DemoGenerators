@@ -4,6 +4,6 @@ using DemoGenerators.Shared.Attributes;
 namespace DemoGenerators.Api;
 
 [GeneratedDecorator]
-public abstract partial class MySecondSessionDecoratorBase: IDbStatelessSession
+public abstract partial class StatelessSessionDecoratorBase: IDbStatelessSession
 {
 }
